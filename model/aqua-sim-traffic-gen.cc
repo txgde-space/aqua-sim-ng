@@ -23,7 +23,6 @@
 #include "ns3/simulator.h"
 #include "ns3/uinteger.h"
 #include "ns3/double.h"
-#include "ns3/udp-socket-factory.h"
 #include "ns3/packet-socket-address.h"
 #include "ns3/packet.h"
 #include "ns3/address.h"
@@ -48,10 +47,6 @@ AquaSimTrafficGen::GetTypeId()
                     UintegerValue (300),
                     MakeUintegerAccessor (&AquaSimTrafficGen::m_pktSize),
                     MakeUintegerChecker<uint32_t>())
-    .AddAttribute ("Protocol", "The type of protocol to use.",
-                    TypeIdValue (UdpSocketFactory::GetTypeId ()),
-                    MakeTypeIdAccessor (&AquaSimTrafficGen::m_tid),
-                    MakeTypeIdChecker ())
     .AddAttribute ("Remote", "The address of the destination.",
                     AddressValue(),
                     MakeAddressAccessor (&AquaSimTrafficGen::m_peer),

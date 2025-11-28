@@ -28,6 +28,7 @@
 #include "ns3/log.h"
 
 #include <algorithm>
+#include <iterator>
 
 namespace ns3 {
 
@@ -598,48 +599,48 @@ AquaSimUwan::ProcessMissingList(Ptr<Packet> pkt, AquaSimAddress src)
 {
   NS_LOG_FUNCTION(this);
 
-  uint8_t data[pkt->GetSize()];
-  pkt->CopyData(data,pkt->GetSize());
-  /*
-	uint node_num_ = *((uint*)data);
-	data += sizeof(uint);*/
-  int nodeNum = data[0];
-  AquaSimAddress tmp_addr;
+  size_t sz = pkt->GetSize();
+  if (sz == 0) return;
+  std::vector<uint8_t> buf(sz);
+  pkt->CopyData(buf.data(), sz);
 
-	for(int i=1; i<nodeNum; i++ ) {
-		tmp_addr = data[i];//*((AquaSimAddress*)data);
-		if( m_device->GetAddress() == tmp_addr ) {
-			//make and send out the hello packet
-			Ptr<Packet> p = Create<Packet>();
+  // FillMissingList wrote: 1 byte count, then each address as 2 bytes (big-endian)
+  int nodeNum = static_cast<int>(buf[0]);
+  AquaSimAddress tmp_addr;
+  size_t offset = 1;
+  for (int idx = 0; idx < nodeNum; ++idx) {
+    if (offset + 1 >= sz) break; // bounds check
+    uint16_t addr = (static_cast<uint16_t>(buf[offset]) << 8) | static_cast<uint16_t>(buf[offset + 1]);
+    offset += 2;
+    tmp_addr = AquaSimAddress(addr);
+    if (m_device->GetAddress() == tmp_addr) {
+      // make and send out the hello packet
+      Ptr<Packet> p = Create<Packet>();
       UwanSyncHeader hdr_s;
       AquaSimHeader ash;
       MacHeader mach;
       AquaSimPtTag ptag;
 
-      hdr_s.SetCyclePeriod(m_nextCyclePeriod.ToDouble(Time::S) -
-			     Simulator::Now().ToDouble(Time::S) );
+      hdr_s.SetCyclePeriod(m_nextCyclePeriod.ToDouble(Time::S) - Simulator::Now().ToDouble(Time::S));
 
-			ash.SetNextHop(src);
+      ash.SetNextHop(src);
       ash.SetDirection(AquaSimHeader::DOWN);
-      //ash.addr_type()=NS_AF_ILINK;
       ptag.SetPacketType(AquaSimPtTag::PT_UWAN_HELLO);
-			ash.SetSize(hdr_s.GetSize());
+      ash.SetSize(hdr_s.GetSize());
 
       mach.SetDA(src);
-    	mach.SetSA(AquaSimAddress::ConvertFrom(m_device->GetAddress()) );
+      mach.SetSA(AquaSimAddress::ConvertFrom(m_device->GetAddress()));
 
       p->AddHeader(hdr_s);
       p->AddHeader(mach);
       p->AddHeader(ash);
-
       p->AddPacketTag(ptag);
-			//rand the sending slot and then send out
-      double randHelloDelay = m_rand->GetValue(0,10)*m_helloTxLen.ToDouble(Time::S);
-			SendFrame(p, true, Seconds(randHelloDelay));   //hello should be delayed!!!!!!
-			return;
-		}
-		//data += sizeof(AquaSimAddress);
-	}
+
+      double randHelloDelay = m_rand->GetValue(0, 10) * m_helloTxLen.ToDouble(Time::S);
+      SendFrame(p, true, Seconds(randHelloDelay));   // hello should be delayed
+      return;
+    }
+  }
 
 }
 

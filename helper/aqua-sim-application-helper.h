@@ -12,7 +12,7 @@
 #include "ns3/net-device.h"
 #include "ns3/node-container.h"
 #include "ns3/application-container.h"
-#include "ns3/onoff-application.h"
+#include "ns3/onoff-nd-application.h"
 
 namespace ns3 {
 

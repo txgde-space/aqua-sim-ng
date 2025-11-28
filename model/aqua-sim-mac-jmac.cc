@@ -706,7 +706,7 @@ AquaSimJammingMac::RecvProcess (Ptr<Packet> pkt)
     {
       // std::cout << "Time_ms: " << Simulator::Now().GetMilliSeconds() << "\tSink:" << m_device->GetNode()->GetId() << "\tCC-request received from Node " << +jamh.GetNodeId() << "\n";
       // Handle CC-request on a sink
-      // if (!m_sink_timer.IsRunning())
+      // if (!m_sink_timer.IsPending())
       // {
       //   // If the timer is not running, start it and set the expiration time
       //   m_sink_timer.SetFunction(&AquaSimJammingMac::TriggerCsReply, this);

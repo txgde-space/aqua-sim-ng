@@ -137,7 +137,7 @@ AquaSimEnergyModel::GetTotalEnergyConsumption(void) const
 
 //only called by DeviceEnergyModel helper...
 void
-AquaSimEnergyModel::SetEnergySource(Ptr<EnergySource> source)
+AquaSimEnergyModel::SetEnergySource(Ptr<energy::EnergySource> source)
 {
   NS_LOG_FUNCTION(this);
   NS_ASSERT(source != nullptr);

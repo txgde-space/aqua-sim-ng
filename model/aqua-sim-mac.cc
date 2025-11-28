@@ -45,11 +45,11 @@ AquaSimMac::GetTypeId(void)
 {
   static TypeId tid = TypeId("ns3::AquaSimMac")
   .SetParent<Object>()
-  //.AddConstructor<AquaSimMac>()
+  // .AddConstructor<AquaSimMac>()
   .AddAttribute ("SetNetDevice", "A pointer to connect to the net device.",
     PointerValue (),
     MakePointerAccessor (&AquaSimMac::m_device),
-    MakePointerChecker<AquaSimMac> ())
+    MakePointerChecker<AquaSimNetDevice> ())
   .AddAttribute ("BitRate", "Bit rate of MAC layer.",
     DoubleValue(1e4),
     MakeDoubleAccessor(&AquaSimMac::m_bitRate),

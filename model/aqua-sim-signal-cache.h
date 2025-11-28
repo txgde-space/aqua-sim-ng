@@ -39,14 +39,19 @@
 
 namespace ns3 {
 
-struct IncomingPacket : Object {
+struct IncomingPacket : public Object
+{
+  static TypeId GetTypeId (void);
+
   Ptr<Packet> packet;
   AquaSimPacketStamp::PacketStatus status;
   Ptr<IncomingPacket> next;
-  IncomingPacket(AquaSimPacketStamp::PacketStatus s = AquaSimPacketStamp::INVALID) :
-    packet(NULL), status(s), next(NULL) {}
-  IncomingPacket(Ptr<Packet> p, AquaSimPacketStamp::PacketStatus s = AquaSimPacketStamp::INVALID) :
-	  packet(p), status(s), next(NULL) {}
+
+  IncomingPacket ();
+  IncomingPacket (AquaSimPacketStamp::PacketStatus s);
+  IncomingPacket (Ptr<Packet> p,
+                  AquaSimPacketStamp::PacketStatus s = AquaSimPacketStamp::INVALID);
+  virtual ~IncomingPacket ();
 };
 
 class AquaSimSignalCache;

@@ -143,8 +143,8 @@ main (int argc, char *argv[])
   {
 	  AquaSimApplicationHelper app ("ns3::PacketSocketFactory", n_nodes);
 
-	  sprintf(duration_on, "ns3::ExponentialRandomVariable[Mean=%f]", (m_packetSize * 8) / m_dataRate);
-	  sprintf(duration_off, "ns3::ExponentialRandomVariable[Mean=%f]", 1 / lambda);
+	  snprintf(duration_on, sizeof(duration_on), "ns3::ExponentialRandomVariable[Mean=%f]", (m_packetSize * 8) / m_dataRate);
+	  snprintf(duration_off, sizeof(duration_off), "ns3::ExponentialRandomVariable[Mean=%f]", 1 / lambda);
 //	  std::cout << "Duration On: " << duration_on << "\n";
 //	  std::cout << "Duration Off: " << duration_off << "\n";
 	  app.SetAttribute ("OnTime", StringValue (duration_on));

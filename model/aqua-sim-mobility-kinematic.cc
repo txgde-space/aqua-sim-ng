@@ -48,7 +48,6 @@ AquaSimMobilityKinematic::GetTypeId(void)
 
   static TypeId tid = TypeId("ns3::AquaSimMobilityKinematic")
     .SetParent<AquaSimMobilityPattern>()
-    .AddConstructor<AquaSimMobilityKinematic>()
     .AddAttribute ("K1", "Kinematic 1",
       DoubleValue(rand->GetValue(PI, 0.1*PI)),
       MakeDoubleAccessor(&AquaSimMobilityKinematic::m_k1),

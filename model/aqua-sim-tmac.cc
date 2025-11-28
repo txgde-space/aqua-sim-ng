@@ -1186,7 +1186,7 @@ AquaSimTMac::SendRTS()
   NS_LOG_FUNCTION(this << m_device->GetAddress() << Simulator::Now().GetSeconds());
 
 	m_rtsTimeoutNum=0;
-  if (m_rtsTimeoutEvent.IsRunning())
+  if (m_rtsTimeoutEvent.IsPending())
     m_rtsTimeoutEvent.Cancel();
 
 	if(m_macStatus==TMAC_SILENCE)

@@ -30,7 +30,6 @@
 #include "aqua-sim-routing-buffer.h"
 
 #include "ns3/vector.h"
-#include "ns3/ipv4-header.h"
 #include "ns3/mobility-model.h"
 #include "ns3/log.h"
 #include "ns3/timer.h"
@@ -1010,7 +1009,7 @@ MMyPacketQueue::purge(Ptr<Packet> p)
   while (iter != m_dq.end())
   {
     NS_LOG_DEBUG("Searching, curID: "<<curID <<" sch_send_time:"<<(*iter)->m_sendTime << " ,stored id: "<< (*iter)->pcket);
-    if (((*iter)->pcket == curID))/// || (curID >= 10) )//|| ((*iter)->pcket >= 10))
+    if ((*iter)->pcket == curID)/// || (curID >= 10) )//|| ((*iter)->pcket >= 10))
     {
       NS_LOG_DEBUG("Removing pck_cur_id: "<<curID <<" due to stored id: "<<(*iter)->pcket);
       (*iter)->m_p = 0;
@@ -1045,14 +1044,12 @@ void MMyPacketQueue::print()
 {
   std::deque<QqueueItem*>::iterator iter;
   // AquaSimHeader ash;
-  int i = 0;
   iter = m_dq.begin();
   while (iter != m_dq.end())
   {
     // ((*iter)->m_p)->PeekHeader(ash);
     NS_LOG_DEBUG("MMyPacketQueue::dump: time is " << (*iter)->m_sendTime << " and stored id: "<< (*iter)->pcket);
     iter++;
-    i++;
   }
 }
 
@@ -1078,7 +1075,6 @@ void MMyPacketQueue::printall()
   // QqueueItem *q;
   std::deque<QqueueItem*>::iterator iter;
   AquaSimHeader ash;
-  int i = 0;
   double expected_time = Simulator::Now().ToDouble(Time::S);
   iter = m_dq.begin();
   while (iter != m_dq.end())
@@ -1090,7 +1086,6 @@ void MMyPacketQueue::printall()
       return;
     }
     iter++;
-    i++;
   }
 }
 

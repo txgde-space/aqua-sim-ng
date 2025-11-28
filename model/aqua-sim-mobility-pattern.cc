@@ -126,7 +126,7 @@ AquaSimMobilityPattern::GetTypeId(void)
 {
   static TypeId tid = TypeId("ns3::AquaSimMobilityPattern")
     .SetParent<MobilityModel>()
-    .AddConstructor<AquaSimMobilityPattern>()
+    // .AddConstructor<AquaSimMobilityPattern>()
     .AddAttribute ("UpdateInt", "Set the update interval. Default is 0.001.",
       DoubleValue(0.001),
       MakeDoubleAccessor(&AquaSimMobilityPattern::m_updateInterval),

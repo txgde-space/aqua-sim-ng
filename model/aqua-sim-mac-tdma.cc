@@ -130,7 +130,7 @@ AquaSimTdmaMac::TxProcess(Ptr<Packet> pkt)
   m_queueSizeTrace(m_send_queue.size());
 
   // Check at which state the GCSMA MAC is now (IDLE, IFS or backoffs)
-  if ((m_tdma_state == IDLE))
+  if (m_tdma_state == IDLE)
   {
     // Start TDMA transmission
     StartTdma();

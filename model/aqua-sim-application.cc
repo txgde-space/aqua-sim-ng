@@ -20,7 +20,6 @@
 #include "ns3/uinteger.h"
 #include "ns3/trace-source-accessor.h"
 #include "aqua-sim-application.h"
-#include "ns3/udp-socket-factory.h"
 #include "ns3/string.h"
 #include "ns3/pointer.h"
 
@@ -71,12 +70,6 @@ AquaSimApplication::GetTypeId (void)
                    UintegerValue (0),
                    MakeUintegerAccessor (&AquaSimApplication::m_maxBytes),
                    MakeUintegerChecker<uint64_t> ())
-    .AddAttribute ("Protocol", "The type of protocol to use. This should be "
-                   "a subclass of ns3::SocketFactory",
-                   TypeIdValue (UdpSocketFactory::GetTypeId ()),
-                   MakeTypeIdAccessor (&AquaSimApplication::m_tid),
-                   // This should check for SocketFactory as a parent
-                   MakeTypeIdChecker ())
     .AddTraceSource ("Tx", "A new packet is created and is sent",
                      MakeTraceSourceAccessor (&AquaSimApplication::m_txTrace),
                      "ns3::Packet::TracedCallback")
@@ -233,7 +226,7 @@ void AquaSimApplication::CancelEvents ()
 {
   NS_LOG_FUNCTION (this);
 
-  if (m_sendEvent.IsRunning () && m_cbrRateFailSafe == m_cbrRate )
+  if (m_sendEvent.IsPending() && m_cbrRateFailSafe == m_cbrRate )
     { // Cancel the pending send packet event
       // Calculate residual bits since last packet sent
       Time delta (Simulator::Now () - m_lastStartTime);

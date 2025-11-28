@@ -355,7 +355,7 @@ AquaSimDDOS::Recv(Ptr<Packet> packet, const Address &dest, uint16_t protocolNumb
   //    for future testing. ie. only allow so many interest pkts per a hour or
   //    only so many PIT usage per certain nodeID.
 
-  if ((it->second).pushback.IsRunning() || (it->second).throttle.IsRunning()) {
+  if ((it->second).pushback.IsPending() || (it->second).throttle.IsPending()) {
     NS_LOG_INFO("Potential attack ignored from node:" << ash.GetSAddr());
     m_totalPktRecv++;
     (it->second).pktRecv++;
@@ -1018,7 +1018,7 @@ AquaSimDDOS::Pushback(int nodeID)
   DdosTable &ddosTable = DdosDetectionTable.find(nodeID)->second;
   ddosTable.pbThreshold = std::max(ddosTable.pbThreshold - m_pushbackReduction, 0.0);
   ddosTable.timeoutThreshold = std::max(ddosTable.timeoutThreshold - m_pushbackReduction, 0.0);
-  if(ddosTable.pushback.IsRunning())
+  if(ddosTable.pushback.IsPending())
     ddosTable.pushback.Cancel();
   ddosTable.pushback = Simulator::Schedule(m_pushbackLength, &AquaSimDDOS::ResetPushback, this,nodeID);
 
@@ -1032,7 +1032,7 @@ AquaSimDDOS::Throttle(int nodeID)
   DdosTable &ddosTable = DdosDetectionTable.find(nodeID)->second;
   ddosTable.throttleThreshold = std::max(ddosTable.throttleThreshold - m_throttleReduction, 0.0);
   ddosTable.timeoutThreshold = std::max(ddosTable.timeoutThreshold - m_throttleReduction, 0.0);
-  if(ddosTable.throttle.IsRunning())
+  if(ddosTable.throttle.IsPending())
     ddosTable.throttle.Cancel();
   ddosTable.throttle = Simulator::Schedule(m_throttleLength, &AquaSimDDOS::ResetThrottle, this,nodeID);
 

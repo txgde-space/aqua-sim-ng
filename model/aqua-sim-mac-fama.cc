@@ -277,11 +277,11 @@ AquaSimFama::RecvProcess(Ptr<Packet> pkt)
   }
 
 /*
-  if( m_waitCTSTimer.IsRunning() ) {
+  if( m_waitCTSTimer.IsPending() ) {
       //printf("%f: node %d receive RTS\n", NOW, index_);
       
       //NS_LOG_INFO("time: " << Simulator::Now().GetSeconds() << "   node: " << AquaSimAddress::ConvertFrom(m_device->GetAddress()) << "receive RTS-------------------------------------");
-      NS_LOG_FUNCTION("CTSTimer.IsRunning()");
+      NS_LOG_FUNCTION("CTSTimer.IsPending()");
       NS_LOG_FUNCTION("NextHop : " << asHeader.GetNextHop());
       NS_LOG_FUNCTION("Address : " << m_device->GetAddress()); 
      

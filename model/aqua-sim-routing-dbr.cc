@@ -23,7 +23,6 @@
 #include "aqua-sim-header-routing.h"
 #include "aqua-sim-pt-tag.h"
 
-#include "ns3/ipv4-header.h"
 #include "ns3/log.h"
 
 using namespace ns3;

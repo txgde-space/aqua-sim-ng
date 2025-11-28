@@ -67,7 +67,7 @@ public:
 			pkt=0;
 			//pkt_ = NULL;
 		}
-		if( this->IsRunning() ) {
+		if( this->IsPending() ) {
 			Cancel();
 		}
 	}
@@ -95,7 +95,7 @@ public:
 
 /*
 	void Stop() {
-		if( this->IsRunning() ) {
+		if( this->IsPending() ) {
 			Cancel();
 		}
 	}

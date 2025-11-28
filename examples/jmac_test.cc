@@ -255,8 +255,8 @@ main (int argc, char *argv[])
   char duration_on[300];
   char duration_off[300];
 
-  sprintf(duration_on, "ns3::ExponentialRandomVariable[Mean=%f]", (m_packetSize * 8) / m_dataRate);
-  sprintf(duration_off, "ns3::ExponentialRandomVariable[Mean=%f]", 1 / 100.0);  // lambda
+  snprintf(duration_on, sizeof(duration_on), "ns3::ExponentialRandomVariable[Mean=%f]", (m_packetSize * 8) / m_dataRate);
+  snprintf(duration_off, sizeof(duration_off), "ns3::ExponentialRandomVariable[Mean=%f]", 1 / 100.0);  // lambda
 
   app.SetAttribute ("OnTime", StringValue (duration_on));
   app.SetAttribute ("OffTime", StringValue (duration_off));

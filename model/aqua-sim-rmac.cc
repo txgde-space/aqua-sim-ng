@@ -948,7 +948,7 @@ void
 AquaSimRMac::InsertACKRevLink(Ptr<Packet> p, double d)
 {
   NS_LOG_FUNCTION(this << m_device->GetAddress());
-  Ptr<buffer_cell> t1=Create<buffer_cell>();
+  Ptr<buffer_cell> t1=CreateObject<buffer_cell>();
   t1->packet=p;
   t1->delay=d;
   t1->next=NULL;
@@ -976,7 +976,7 @@ AquaSimRMac::InsertACKRevLink(Ptr<Packet> p, double* d)
   double win=m_maxShortPacketTransmissiontime;
 
   NS_LOG_FUNCTION(this << m_device->GetAddress());
-  Ptr<buffer_cell> t1=Create<buffer_cell>();
+  Ptr<buffer_cell> t1=CreateObject<buffer_cell>();
   t1->packet=p;
   t1->delay=s1;
   t1->next=NULL;
@@ -1098,7 +1098,7 @@ AquaSimRMac::SelectReservation()
     // }
   //  if(rand()%2==0) return -1;
   int i=0;
-  while(!(reservation_table[i].node_addr.GetAsInt()==-1))
+  while(!(reservation_table[i].node_addr.GetAsInt() < 0))
     {
       NS_LOG_INFO("AquaSimRMac:SelectReservation: Node:" << m_device->GetAddress() <<
 		  " request id is " << reservation_table[i].node_addr << " i:" << i);

@@ -68,7 +68,7 @@ private:
 
 	double m_distance;     //the distance to next point
 	double m_startTime;   //the time when this node start to next point
-	double m_thoughtTime; //the time taken by deciding where I will go
+	// double m_thoughtTime; //the time taken by deciding where I will go
 
 	bool   m_duplicatedNamTrace;
 };  // class AquaSimMobilityRWP

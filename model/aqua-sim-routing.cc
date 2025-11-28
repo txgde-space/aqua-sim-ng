@@ -45,7 +45,7 @@ AquaSimRouting::GetTypeId(void)
     .AddAttribute("SetNetDevice", "The net device where this routing layer resides on",
       PointerValue (),
       MakePointerAccessor (&AquaSimRouting::m_device),
-      MakePointerChecker<AquaSimRouting> ())
+      MakePointerChecker<AquaSimNetDevice> ())
     .AddTraceSource ("RoutingTx",
       "Trace source indicating a packet has started transmitting.",
       MakeTraceSourceAccessor (&AquaSimRouting::m_routingTxTrace),
@@ -166,7 +166,7 @@ AquaSimRouting::SendDown(Ptr<Packet> p, AquaSimAddress nextHop, Time delay)
   p->RemoveHeader(header);
 
   //NS_LOG_DEBUG("Pktsize=" << header.GetSize());
-  if(header.GetUId() == -1) header.SetUId(p->GetUid());
+  if(header.GetUId() < 0) header.SetUId(p->GetUid());
   header.SetDirection(AquaSimHeader::DOWN);
   header.SetNextHop(nextHop);
   header.SetSAddr(AquaSimAddress::ConvertFrom(m_device->GetAddress()));

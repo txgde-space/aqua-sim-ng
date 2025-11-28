@@ -52,7 +52,6 @@ AquaSimMobilityRWP::GetTypeId(void)
 {
   static TypeId tid = TypeId("ns3::AquaSimMobilityRWP")
     .SetParent<AquaSimMobilityPattern>()
-    .AddConstructor<AquaSimMobilityRWP>()
     .AddAttribute ("MaxSpeed", "Set the max speed.",
       DoubleValue(0.0),
       MakeDoubleAccessor(&AquaSimMobilityRWP::m_maxSpeed),

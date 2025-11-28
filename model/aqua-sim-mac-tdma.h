@@ -62,7 +62,6 @@ protected:
 
 private:
   Ptr<UniformRandomVariable> m_rand;
-  uint16_t m_packetSize;
 
   // TDMA-related variables
   TdmaState m_tdma_state;

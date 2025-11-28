@@ -42,7 +42,7 @@ AquaSimAddress::~AquaSimAddress ()
 uint8_t
 AquaSimAddress::GetType (void)
 {
-  static uint8_t type = Address::Register ();
+  static uint8_t type = Address::Register ("AquaSimAddress", 2);
   return type;
 }
 

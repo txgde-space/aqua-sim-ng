@@ -91,9 +91,19 @@ main (int argc, char *argv[])
 
   for (NodeContainer::Iterator i = nodesCon.Begin(); i != nodesCon.End(); i++)
     {
+      NS_LOG_UNCOND("Check: Before CreateDevice");
+
       Ptr<AquaSimNetDevice> newDevice = CreateObject<AquaSimNetDevice>();
-      devices.Add(asHelper.Create(*i, newDevice));
+      NS_LOG_UNCOND("TypeId = " << newDevice->GetInstanceTypeId());
+      Ptr<AquaSimNetDevice> device = asHelper.Create(*i, newDevice);
+      NS_LOG_UNCOND("Check: After ASHelper Create");
+
+      devices.Add(device);
+      NS_LOG_UNCOND("Check: After MAC");
+
       newDevice->GetPhy()->SetTransRange(range);
+      NS_LOG_UNCOND("Check: After Routing");
+
     }
 
   for (NodeContainer::Iterator i = sinksCon.Begin(); i != sinksCon.End(); i++)

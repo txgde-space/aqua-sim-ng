@@ -36,6 +36,7 @@ namespace ns3 {
 
 NS_LOG_COMPONENT_DEFINE("AquaSimSignalCache");
 NS_OBJECT_ENSURE_REGISTERED(PktSubmissionTimer);
+NS_OBJECT_ENSURE_REGISTERED (IncomingPacket);
 
 
 PktSubmissionTimer::PktSubmissionTimer(Ptr<AquaSimSignalCache> sC)
@@ -56,6 +57,42 @@ PktSubmissionTimer::GetTypeId (void)
     .SetParent<Object>()
   ;
   return tid;
+}
+TypeId
+IncomingPacket::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::IncomingPacket")
+    .SetParent<Object> ()
+    .SetGroupName ("AquaSimNg");
+  return tid;
+}
+
+IncomingPacket::IncomingPacket ()
+  : packet (0),
+    status (AquaSimPacketStamp::INVALID),
+    next (0)
+{
+}
+
+IncomingPacket::IncomingPacket (AquaSimPacketStamp::PacketStatus s)
+  : packet (0),
+    status (s),
+    next (0)
+{
+}
+
+IncomingPacket::IncomingPacket (Ptr<Packet> p,
+                                AquaSimPacketStamp::PacketStatus s)
+  : packet (p),
+    status (s),
+    next (0)
+{
+}
+
+IncomingPacket::~IncomingPacket ()
+{
+  packet = 0;
+  next = 0;
 }
 
 void

@@ -40,10 +40,8 @@
 #include "ns3/uinteger.h"
 #include "ns3/trace-source-accessor.h"
 #include "onoff-nd-application.h"
-#include "ns3/udp-socket-factory.h"
 #include "ns3/string.h"
 #include "ns3/pointer.h"
-
 #include "named-data-header.h"
 #include "ns3/aqua-sim-header.h"
 #include "ns3/aqua-sim-header-mac.h"
@@ -88,10 +86,6 @@ OnOffNDApplication::GetTypeId (void)
                    UintegerValue (0),
                    MakeUintegerAccessor (&OnOffNDApplication::m_maxBytes),
                    MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Protocol", "The type of protocol to use.",
-                   TypeIdValue (UdpSocketFactory::GetTypeId ()),
-                   MakeTypeIdAccessor (&OnOffNDApplication::m_tid),
-                   MakeTypeIdChecker ())
     .AddTraceSource ("Tx", "A new packet is created and is sent",
                      MakeTraceSourceAccessor (&OnOffNDApplication::m_txTrace),
                      "ns3::Packet::TracedCallback")
@@ -203,7 +197,7 @@ void OnOffNDApplication::CancelEvents ()
 {
   NS_LOG_FUNCTION (this);
 
-  if (m_sendEvent.IsRunning () && m_cbrRateFailSafe == m_cbrRate )
+  if (m_sendEvent.IsPending () && m_cbrRateFailSafe == m_cbrRate )
     { // Cancel the pending send packet event
       // Calculate residual bits since last packet sent
       Time delta (Simulator::Now () - m_lastStartTime);

@@ -31,7 +31,7 @@ AquaSimRoutingBuffer::~AquaSimRoutingBuffer()
 void
 AquaSimRoutingBuffer::AddNewPacket(Ptr<Packet> p)
 {
-	Ptr<routing_buffer_cell> t1=Create<routing_buffer_cell>();
+	Ptr<routing_buffer_cell> t1=CreateObject<routing_buffer_cell>();
 
 	AquaSimHeader ash;
   VBHeader vbh;
@@ -83,7 +83,7 @@ AquaSimRoutingBuffer::AddNewPacket(Ptr<Packet> p)
 
 void
 AquaSimRoutingBuffer::CopyNewPacket(Ptr<Packet> pkt){
-	Ptr<routing_buffer_cell> t1=Create<routing_buffer_cell>();
+	Ptr<routing_buffer_cell> t1=CreateObject<routing_buffer_cell>();
 	Ptr<Packet> p=pkt->Copy();
 
 	AquaSimHeader ash;

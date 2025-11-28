@@ -793,7 +793,7 @@ AquaSimGoal::ProcessOverhearedRepPkt(Ptr<Packet> RepPkt)
 		if( repHLocal.GetReqID() == repH.GetReqID()) {
 
 			/*if( repH.GetBackoffTime() < (*pos)->GetBackoffTime() ) {
-				if( (*pos).isRunning() ) {
+				if( (*pos).IsPending() ) {
 					(*pos).Cancel();
 				}
 				m_TSQ.remove((*pos)->SE());
@@ -953,7 +953,7 @@ AquaSimGoal::SendDataPkts(std::set<Ptr<Packet> > DataPktSet, AquaSimAddress NxtH
 			AckTimeoutTimer);
 
 	Time ackTimeoutTime = 2 * m_maxDelay + TxTime+ this->m_nxtRoundMaxWaitTime
-							+ m_estimateError + MilliSeconds(0.5);
+							+ m_estimateError + MilliSeconds(500);
 	NS_LOG_FUNCTION ("ackTimeoutTime=" << ackTimeoutTime.ToDouble(Time::S));
 	AckTimeoutTimer->Schedule (ackTimeoutTime);
 	m_ackTimeoutTimerSet.insert(AckTimeoutTimer);
@@ -1694,7 +1694,7 @@ AquaSimGoal::GotoNxtRound()
 		if (m_isForwarding)
 			NS_LOG_FUNCTION ("Canceled because m_forwarding==true.");
 		else if (m_nxtRoundTimer.IsRunning())
-			NS_LOG_FUNCTION ("Canceled because m_nxtRoundTimer.IsRunning().");
+			NS_LOG_FUNCTION ("Canceled because m_nxtRoundTimer.IsPending().");
 		else
 			NS_LOG_FUNCTION ("Canceled because m_qsPktNum==0.");
 

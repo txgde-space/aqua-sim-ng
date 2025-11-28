@@ -228,14 +228,14 @@ AquaSimNetDevice::SetMac (Ptr<AquaSimMac> mac, Ptr<AquaSimSync> sync, Ptr<AquaSi
 
       if (sync != nullptr)
       {
-        sync = Create<AquaSimSync>();
+        sync = CreateObject<AquaSimSync>();
         m_macSync = sync;
         sync->SetDevice(Ptr<AquaSimNetDevice>(this));
       }
 
       if (loc != nullptr)
       {
-        loc = Create<AquaSimRBLocalization>();
+        loc = CreateObject<AquaSimRBLocalization>();
         m_macLoc = loc;
         loc->SetDevice(Ptr<AquaSimNetDevice>(this));
       }

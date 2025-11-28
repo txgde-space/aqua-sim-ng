@@ -44,7 +44,7 @@ TransmissionBuffer::GetTypeId()
 void
 TransmissionBuffer::AddNewPacket(Ptr<Packet> p){
   //buffer_cell* t2;  //unused
-  Ptr<buffer_cell> t1 = Create<buffer_cell>();
+  Ptr<buffer_cell> t1 = CreateObject<buffer_cell>();
 
   t1->packet=p;
   t1->next=NULL;
